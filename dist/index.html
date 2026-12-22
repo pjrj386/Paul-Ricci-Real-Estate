@@ -1,20 +1,25 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paul Ricci Real Estate | Flagler Beach, Palm Coast &amp; Ormond Beach</title>
-<meta name="description" content="Buy, sell or build on Florida’s northeast coast with Paul Ricci, REALTOR® at Kokomo Realty LLC. Explore communities, estimate a payment and request current MLS listings.">
-<link rel="preload" as="image" href="coast.webp"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
+<title>Paul Ricci Real Estate | Northeast Florida Homes &amp; New Construction</title>
+<meta name="description" content="Buy, sell or build on Florida’s northeast coast with Paul Ricci, REALTOR® at Kokomo Realty LLC. Explore six areas, compare builders with a new home consultant and request current listings.">
+<link rel="preload" as="image" href="coast.webp"><link rel="stylesheet" href="site.css"><script defer src="area-data.js"></script>
+<script defer src="palm-data.js"></script>
+<script defer src="palm-map.js"></script>
+<script defer src="builder-data.js"></script>
+<script defer src="site.js"></script>
+<script defer src="guides.js"></script></head>
 <body>
 <main>
 <div class="hero" id="home">
 <header><div class="wrap top">
-<a href="#home" class="brand" aria-label="Paul Ricci Real Estate home"><span class="mark" aria-hidden="true">P<i>R</i></span><span>PAUL RICCI<small>KOKOMO REALTY LLC</small></span></a>
-<nav id="nav"><a href="#homes">Buy</a><button data-action="sell">Sell</button><a href="#communities">Communities</a><a href="#calculator">Mortgage Calculator</a><a href="about.html">About Paul</a><button class="mobile-contact" data-action="contact">Contact Paul</button></nav>
+<a href="#home" class="brand" aria-label="Paul Ricci Real Estate at Kokomo Realty LLC, home"><img src="kokomo-realty.png" width="500" height="136" alt="Kokomo Realty LLC"><span>PAUL RICCI<small>REALTOR® · NEW HOME CONSULTANT</small></span></a>
+<nav id="nav"><a href="#homes">Buy</a><button data-action="sell">Sell</button><a href="#communities">Communities</a><a href="#builders">New construction</a><a href="#calculator">Mortgage calculator</a><a href="about.html">About Paul</a><button class="mobile-contact" data-action="contact">Contact Paul</button></nav>
 <div class="actions"><button class="btn glass contact" data-action="contact">Contact Paul</button><button aria-label="Menu" aria-expanded="false" aria-controls="nav" id="menu"><i data-icon="menu"></i></button></div>
 </div></header>
 <div class="wrap intro">
 <p class="kicker">Northeast Florida Real Estate</p>
-<h1>Find your homes<br><em>on the coast.</em></h1>
+<h1>Find your home<br><em>on the coast.</em></h1>
 <div id="homes">
 <form class="search" id="search" aria-label="Request MLS listings from Paul" aria-describedby="request-note">
 <div class="location"><i data-icon="pin"></i><input id="query" placeholder="City, neighborhood, or ZIP" aria-label="City, neighborhood, or ZIP" list="locations" maxlength="150" autocomplete="off"><button type="button" id="mic" aria-label="Dictate preferences" title="Dictate preferences"><i data-icon="mic"></i></button></div>
@@ -22,11 +27,103 @@
 <select id="beds" aria-label="Minimum bedrooms"><option value="">Beds</option><option value="1">1+ beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select>
 <button class="btn submit" type="submit">Request listings</button></form>
 <datalist id="locations"></datalist>
-<div class="under" id="request-note">Text or email me your preferences and I’ll send you current MLS listings.</div>
+<div class="under" id="request-note">Send me your preferences by text or email for current MLS listings.</div>
 <div id="voice" role="status"></div>
 </div>
 </div></div>
-<section id="communities"><div class="wrap"><p class="kicker">Local guides</p><h2>Explore the coast</h2><div id="areas" class="grid"></div><div class="row neighborhoods"><strong>Request listings by neighborhood</strong><button class="text" data-loc>Pine Lakes</button><button class="text" data-loc>Palm Harbor</button><button class="text" data-loc>Beachside</button><button class="text" data-loc>Ormond-by-the-Sea</button></div></div></section>
+<section id="communities" aria-label="Local guides">
+ <div class="wrap">
+  <div id="overview">
+   <div class="section-head">
+    <div><p class="kicker">Local guides</p><h2>Explore the coast</h2></div>
+    <a class="line-link" href="#palm-coast-map"><i data-icon="map"></i>Palm Coast section map</a>
+   </div>
+   <div id="areas" class="grid">
+    <a href="#flagler-beach" class="area" data-city="flagler">
+      <img src="area0.webp" loading="lazy" decoding="async" alt="">
+      <span>Flagler Beach<i data-icon="arrow"></i></span>
+    </a>
+    <a href="#palm-coast" class="area" data-city="palm">
+      <img src="area1.webp" loading="lazy" decoding="async" alt="">
+      <span>Palm Coast<i data-icon="arrow"></i></span>
+    </a>
+    <a href="#ormond-beach" class="area" data-city="ormond">
+      <img src="area2.webp" loading="lazy" decoding="async" alt="">
+      <span>Ormond Beach<i data-icon="arrow"></i></span>
+    </a>
+    <a href="#bunnell" class="area" data-city="bunnell">
+      <img src="area3.webp" loading="lazy" decoding="async" alt="">
+      <span>Bunnell<i data-icon="arrow"></i></span>
+    </a>
+    <a href="#st-augustine" class="area" data-city="augustine">
+      <img src="area4.webp" loading="lazy" decoding="async" alt="">
+      <span>St. Augustine<i data-icon="arrow"></i></span>
+    </a>
+    <a href="#daytona-beach" class="area" data-city="daytona">
+      <img src="area5.webp" loading="lazy" decoding="async" alt="">
+      <span>Daytona Beach<i data-icon="arrow"></i></span>
+    </a>
+   </div>
+  </div>
+  <div id="guide" hidden>
+   <div class="guide-bar">
+    <a href="#communities" class="line-link"><i data-icon="back"></i>All six areas</a>
+    <select id="city-switch" aria-label="Change area"></select>
+   </div>
+   <div class="guide-body">
+    <div class="guide-info">
+     <p class="kicker">Neighborhood guide</p>
+     <h2 tabindex="-1" id="city-title"></h2>
+     <p id="city-story"></p>
+     <a class="line-link" id="city-builds" href="#builders">New construction <i data-icon="arrow"></i></a>
+     <div id="shortlist">
+      <strong id="choice-heading"></strong>
+      <div id="choices" class="row"></div>
+      <button type="button" class="btn" id="city-request">Request listings</button>
+      <button type="button" class="text" id="clear-choices" hidden>Clear selections</button>
+     </div>
+     <div id="local-maps" class="row"></div>
+    </div>
+    <div class="guide-browser">
+     <div id="palm-tabs" class="row" hidden>
+      <a href="#palm-coast" id="list-tab">Neighborhoods</a>
+      <a href="#palm-coast-map" id="map-tab"><i data-icon="map"></i>Section map</a>
+     </div>
+     <div id="palm-map" hidden></div>
+     <div id="directory">
+      <div class="filters">
+       <label>Find a neighborhood<input id="neighborhood" type="search" autocomplete="off" maxlength="90"></label>
+       <label>Browse by area<select id="district"></select></label>
+      </div>
+      <div class="list-meta"><span id="place-count" role="status"></span><button class="text" id="clear-place" hidden>Reset filters</button></div>
+      <div id="neighborhood-list" role="group" aria-label="Select neighborhoods"></div>
+      <p class="fine">Includes nearby communities and condos. If you don’t see a place, you can add it to your request.</p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="builders" class="wrap" aria-labelledby="build-title">
+ <div class="build-intro">
+  <div>
+   <p class="kicker">New home consultant</p>
+   <h2 id="build-title">Find new construction</h2>
+   <p>Compare builders and communities across Northeast Florida. I’ll help you check what’s included, from the lot premium to closing cost incentives.</p>
+   <button class="line-link" id="compare-builders">Compare options with Paul <i data-icon="arrow"></i></button>
+  </div>
+  <img src="home1.webp" width="881" height="438" loading="lazy" alt="Illustration of a single-story Florida home">
+ </div>
+ <div class="filters build-filters">
+  <label>Area<select id="build-area"><option value="">All six areas</option></select></label>
+  <label>Builder<select id="build-company"><option value="">All builders</option></select></label>
+  <label>Search new construction<input type="search" placeholder="Community, ZIP or home type" id="build-search" maxlength="90" autocomplete="off"></label>
+ </div>
+ <div class="list-meta"><span id="build-count" role="status"></span><button class="text" id="build-reset" hidden>Reset filters</button></div>
+ <div id="build-results"></div>
+ <button class="btn outline" id="more-builds" hidden>Show more</button>
+ <p class="fine">This directory covers selected communities in and around each city. Ask me to confirm current homes, pricing and move-in dates.</p>
+</section>
 <section id="calculator" class="wrap">
 <p class="kicker">Buyer tools</p><h2>Mortgage calculator</h2>
 <p>Enter your own numbers for a fixed-rate loan. The starting figures are examples.</p>
@@ -45,10 +142,10 @@
 <div class="summary" aria-live="polite" id="summary"></div></div>
 <p class="fine">Planning estimate only. Enter mortgage insurance if required and include CDD fees only if they’re separate from taxes. Closing costs, upkeep and future changes in expenses are excluded.</p></section>
 <section id="about"><div class="wrap split"><img src="home3.webp" alt="Illustration of a waterfront home and pool" loading="lazy"><div><p class="kicker">Paul Ricci · REALTOR®</p><h2>At home in Flagler County</h2>
-<p>I’ve called Flagler County home for over 20 years. Running Tony’s Pizza in Flagler Beach has given me a chance to get to know this community one conversation at a time.</p><p>Whether you’re comparing builders in Palm Coast or selling a place by the beach, I’ll help you look at the numbers and decide what works for you.</p>
+<p>I’ve called Flagler County home for over 20 years. Running Tony’s Pizza in Flagler Beach has given me a chance to get to know this community one conversation at a time.</p><p>As your new home consultant, I’ll compare the cost of each homesite, the features included in the base price and the incentives you can use. If you’re selling, we’ll work out what you could take home at closing.</p>
 <div class="row"><button class="btn" data-action="contact">Contact Paul</button><button class="btn outline" data-action="sell">Get a home valuation</button></div></div></div></section>
 <section id="videos" class="wrap"><div><p class="kicker">Local videos</p><h2>What if, Flagler Beach?</h2><p>Two familiar sites on Ocean Shore Boulevard, reimagined. These are my own design concepts for the neighborhood, not approved development plans.</p><button class="btn outline" data-action="contact">Share a local idea</button></div><div><video controls playsinline preload="none" poster="market.jpg" aria-label="market concept" src="market.mp4"></video><h3>From bank to market</h3></div><div><video controls playsinline preload="none" poster="lodge.jpg" aria-label="lodge concept" src="lodge.mp4"></video><h3>Saltwater Motor Lodge</h3></div></section></main>
-<footer><div class="wrap"><div class="row"><div><h3>Paul Ricci</h3>REALTOR® &nbsp; | &nbsp; Kokomo Realty LLC</div><div><a href="tel:+13865850104">(386) 585-0104</a><br>105 N Central Ave, Unit 105<br>Flagler Beach, FL 32136</div><div><a href="#videos">Local videos</a><br><a href="#homes">Request listings</a><br><a href="about.html">About Paul</a><br><button class="text" data-action="privacy">Privacy &amp; site details</button></div></div>
-<div class="fine">© 2026 Paul Ricci · Kokomo Realty LLC &nbsp; | &nbsp; Equal Housing Opportunity<br>Images are illustrative. Contact Paul to confirm availability and property details.</div></div></footer>
+<footer><div class="wrap"><div class="row"><div><h3>Paul Ricci</h3>REALTOR® &nbsp; | &nbsp; Kokomo Realty LLC</div><div><a href="tel:+13865850104">(386) 585-0104</a><br>105 N Central Ave, Unit 105<br>Flagler Beach, FL 32136</div><div><a href="#communities">Neighborhood guides</a><br><a href="#builders">New construction</a><br><a href="#videos">Local videos</a><br><a href="#homes">Request listings</a><br><a href="about.html">About Paul</a><br><button class="text" data-action="privacy">Privacy &amp; site details</button></div></div>
+<div class="fine">© 2026 Paul Ricci · Kokomo Realty LLC &nbsp; | &nbsp; Equal Housing Opportunity<br>Neighborhood and home images are illustrative. Contact Paul to confirm availability and property details.</div></div></footer>
 <dialog id="dialog" aria-labelledby="title"><button id="close" class="round" aria-label="Close"><i data-icon="close"></i></button><div id="body"></div></dialog>
 </body></html>
