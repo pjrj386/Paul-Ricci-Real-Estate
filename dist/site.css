@@ -142,7 +142,7 @@ dialog{color:var(--ink);width:min(560px,94vw);border:none;border-radius:10px;max
  .intro{padding:58px 0 40px}.hero .kicker{margin-bottom:17px}
  #areas{gap:11px}.area{aspect-ratio:.95}.area span{padding:12px;font-size:clamp(1.48rem,5.7vw,1.87rem);line-height:1.03;align-items:end;text-align:left}
  .area i{display:none}
- .filters:not(.build-filters){grid-template-columns:1fr;gap:9px}
+ .filters{grid-template-columns:minmax(0,1fr);gap:9px}
  .filters input,.filters select{height:46px;margin-top:4px;padding-left:9px}
  #neighborhood-list{grid-template-columns:1fr;max-height:354px}
  .place{min-height:65px;padding:9px 33px 9px 12px}
@@ -153,7 +153,7 @@ dialog{color:var(--ink);width:min(560px,94vw);border:none;border-radius:10px;max
  #palm-tabs{gap:18px;font-size:.91rem}
  #city-title{font-size:2.55rem}
  #city-request{font-size:.91rem}
- .guide-bar select{max-width:53%}
+ .guide-bar select{max-width:56%;background-position:right 5px center;padding-right:25px}
  .guide-body{gap:17px}
 }
 @media(max-width:365px){
