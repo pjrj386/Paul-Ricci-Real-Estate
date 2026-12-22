@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paul Ricci Real Estate | Flagler Beach, Palm Coast &amp; Ormond Beach</title>
+<meta name="description" content="Buy, sell or build on Florida’s northeast coast with Paul Ricci, REALTOR® at Kokomo Realty LLC. Explore communities, estimate a payment and search homes.">
+<link rel="preload" as="image" href="coast.webp"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head>
+<body>
+<main>
+<div class="hero" id="home">
+<header><div class="wrap top">
+<a href="#home" class="brand" aria-label="Paul Ricci Real Estate home"><span class="mark" aria-hidden="true">P<i>R</i></span><span>PAUL RICCI<small>KOKOMO REALTY LLC</small></span></a>
+<nav id="nav"><a href="#homes">Buy</a><button data-action="sell">Sell</button><a href="#communities">Communities</a><a href="#calculator">Mortgage Calculator</a><a href="about.html">About Paul</a><button class="mobile-contact" data-action="contact">Contact Paul</button></nav>
+<div class="actions"><button class="saved" data-action="saved" aria-label="Saved homes" title="Saved homes"><i data-icon="heart"></i><span id="count"></span></button><button class="btn glass contact" data-action="contact">Contact Paul</button><button aria-label="Menu" aria-expanded="false" aria-controls="nav" id="menu"><i data-icon="menu"></i></button></div>
+</div></header>
+<div class="wrap intro">
+<p class="kicker">Northeast Florida Real Estate</p>
+<h1>Find your home<br><em>on the coast.</em></h1>
+<form class="search" id="search" role="search">
+<div class="location"><i data-icon="pin"></i><input id="query" placeholder="City, neighborhood, or ZIP" aria-label="Search sample homes or type a command" autocomplete="off"><button type="button" id="mic" aria-label="Voice search" title="Voice search"><i data-icon="mic"></i></button></div>
+<select id="price" aria-label="Maximum price"><option value="">Price</option><option value="350000">Up to $350k</option><option value="500000">Up to $500k</option><option value="750000">Up to $750k</option><option value="1000000">Up to $1M</option><option value="1500000">Up to $1.5M</option></select>
+<select id="beds" aria-label="Minimum bedrooms"><option value="">Beds</option><option value="1">1+ beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select>
+<button class="btn submit"><i data-icon="search"></i>Search</button></form>
+<div class="under"><span>Preview search uses sample homes.</span> <a class="mls" target="_blank" rel="noopener">Search live MLS listings</a></div>
+<div id="voice" role="status"></div>
+</div></div>
+<section class="wrap" id="homes">
+<div class="heading"><div><p class="kicker" id="context">Sample listings</p><h2 id="heading">Featured homes</h2></div>
+<div class="choices"><button id="reset" hidden>Clear filters</button><button id="filter" class="btn outline"><i data-icon="filter"></i>Filters</button><div class="arrows"><button class="round" id="prev" aria-label="Previous homes"><i data-icon="left"></i></button><button class="round" id="next" aria-label="Next homes"><i data-icon="right"></i></button></div></div></div>
+<div id="results" aria-live="polite"></div>
+<div class="grid" id="cards"></div>
+<div class="footrow"><button class="text" id="all">View all sample homes</button><a class="mls text" target="_blank" rel="noopener">Live MLS search at Kokomo Realty</a></div>
+</section>
+<section id="communities"><div class="wrap"><p class="kicker">Local guides</p><h2>Explore the coast</h2><div id="areas" class="grid"></div><div class="row neighborhoods"><strong>Search by neighborhood</strong><button class="text" data-loc>Pine Lakes</button><button class="text" data-loc>Palm Harbor</button><button class="text" data-loc>Beachside</button><button class="text" data-loc>Ormond-by-the-Sea</button></div></div></section>
+<section id="calculator" class="wrap">
+<p class="kicker">Buyer tools</p><h2>Mortgage calculator</h2>
+<p>Enter your own numbers for a fixed-rate loan. The starting figures are examples.</p>
+<div class="split"><form id="loan" class="fields">
+<label>Home price ($)<input type="number" id="amount" min="1" max="100000000" step="any" required value="450000"></label>
+<label>Down payment (%)<input id="down" type="number" min="0" max="100" step="any" required value="20"></label>
+<label>Interest rate (%)<input type="number" id="rate" min="0" max="100" step="any" required value="6.5"></label>
+<label>Loan term<select id="term"><option value="30">30 years</option><option value="25">25 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></label>
+<label>Property taxes ($/yr)<input type="number" id="tax" min="0" step="any" required value="4500"></label>
+<label>Home insurance ($/yr)<input type="number" id="ins" min="0" step="any" required value="3000"></label>
+<label>HOA / condo ($/mo)<input type="number" min="0" id="hoa" step="any" required value="0"></label>
+<label>Mortgage insurance ($/mo)<input type="number" min="0" step="any" id="pmi" required value="0"></label>
+<label>Flood insurance ($/yr)<input type="number" min="0" step="any" id="flood" required value="0"></label>
+<label>CDD fees ($/yr)<input type="number" min="0" step="any" id="cdd" required value="0"></label>
+<button type="reset" class="text">Reset example</button></form>
+<div class="summary" aria-live="polite" id="summary"></div></div>
+<p class="fine">Planning estimate only. Enter mortgage insurance if required and include CDD fees only if they’re separate from taxes. Closing costs, upkeep and future changes in expenses are excluded.</p></section>
+<section id="about"><div class="wrap split"><img src="home3.webp" alt="Illustration of a waterfront home and pool" loading="lazy"><div><p class="kicker">Paul Ricci · REALTOR®</p><h2>At home in Flagler County</h2>
+<p>I’ve called Flagler County home for over 20 years. Running Tony’s Pizza in Flagler Beach has given me a chance to get to know this community one conversation at a time.</p><p>Whether you’re comparing builders in Palm Coast or selling a place by the beach, I’ll help you look at the numbers and decide what works for you.</p>
+<div class="row"><button class="btn" data-action="contact">Contact Paul</button><button class="btn outline" data-action="sell">Get a home valuation</button></div></div></div></section>
+<section id="videos" class="wrap"><div><p class="kicker">Local videos</p><h2>What if, Flagler Beach?</h2><p>Two familiar sites on Ocean Shore Boulevard, reimagined. These are my own design concepts for the neighborhood, not approved development plans.</p><button class="btn outline" data-action="contact">Share a local idea</button></div><div><video controls playsinline preload="none" poster="market.jpg" aria-label="market concept" src="market.mp4"></video><h3>From bank to market</h3></div><div><video controls playsinline preload="none" poster="lodge.jpg" aria-label="lodge concept" src="lodge.mp4"></video><h3>Saltwater Motor Lodge</h3></div></section></main>
+<footer><div class="wrap"><div class="row"><div><h3>Paul Ricci</h3>REALTOR® &nbsp; | &nbsp; Kokomo Realty LLC</div><div><a href="tel:+13865850104">(386) 585-0104</a><br>105 N Central Ave, Unit 105<br>Flagler Beach, FL 32136</div><div><a href="#videos">Local videos</a><br><a class="mls" target="_blank" rel="noopener">Brokerage MLS search</a><br><a href="https://kokomorealtyfl.com/agent/paul-ricci" target="_blank" rel="noopener">Brokerage profile</a><br><button class="text" data-action="privacy">Privacy &amp; site details</button></div></div>
+<div class="fine">© 2026 Paul Ricci · Kokomo Realty LLC &nbsp; | &nbsp; Equal Housing Opportunity<br>All photography is illustrative. Sample properties are fictional. Verify availability and property details through the brokerage.</div></div></footer>
+<dialog id="dialog" aria-labelledby="title"><button id="close" class="round" aria-label="Close"><i data-icon="close"></i></button><div id="body"></div></dialog>
+</body></html>

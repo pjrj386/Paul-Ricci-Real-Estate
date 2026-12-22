@@ -1,0 +1,16 @@
+#!/bin/sh
+# Installed per clone. Only main commits go to the previously confirmed destination.
+set -eu
+[ "$(git symbolic-ref -q HEAD || true)" = refs/heads/main ] || exit 0
+[ "${RICCI_SKIP_PUSH:-0}" != 1 ] || exit 0
+approved=$(git config --local --get ricci.githubURL || true)
+[ -n "$approved" ] || exit 0
+url=$(git remote get-url --push --all github 2>/dev/null || true)
+if [ "$url" != "$approved" ]; then
+  echo 'Commit saved locally. The GitHub destination changed. Check the github remote before reconnecting.' >&2
+  exit 1
+fi
+if ! GIT_TERMINAL_PROMPT=0 git push --no-follow-tags github refs/heads/main:refs/heads/main; then
+  echo 'Commit saved locally. GitHub push failed. Inspect the remote and authentication before retrying.' >&2
+  exit 1
+fi
