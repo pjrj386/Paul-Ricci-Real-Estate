@@ -112,16 +112,19 @@
    <p>Compare builders and communities across Northeast Florida. I’ll help you check what’s included, from the lot premium to closing cost incentives.</p>
    <button class="line-link" id="compare-builders">Compare options with Paul <i data-icon="arrow"></i></button>
   </div>
-  <img src="home1.webp" width="881" height="438" loading="lazy" alt="Illustration of a single-story Florida home">
+  <img src="coastal-model.webp" width="1500" height="750" loading="lazy" decoding="async" alt="Illustration of a new Florida model home with a tile roof, stone entry and landscaped front yard">
  </div>
  <div class="filters build-filters">
   <label>Area<select id="build-area"><option value="">All six areas</option></select></label>
   <label>Builder<select id="build-company"><option value="">All builders</option></select></label>
-  <label>Search new construction<input type="search" placeholder="Community, ZIP or home type" id="build-search" maxlength="90" autocomplete="off"></label>
+  <label>Search new construction<input type="search" placeholder="Builder, community, ZIP or home type" id="build-search" maxlength="90" autocomplete="off"></label>
  </div>
  <div class="list-meta"><span id="build-count" role="status"></span><button class="text" id="build-reset" hidden>Reset filters</button></div>
  <div id="build-results"></div>
- <button class="btn outline" id="more-builds" hidden>Show more</button>
+ <div class="build-controls">
+  <button class="btn outline" id="next-builds" aria-controls="build-results" hidden>Show more</button>
+  <button class="text" id="more-builds" aria-controls="build-results" hidden>Show all</button>
+ </div>
  <p class="fine">This directory covers selected communities in and around each city. Ask me to confirm current homes, pricing and move-in dates.</p>
 </section>
 <section id="calculator" class="wrap">
@@ -141,10 +144,53 @@
 <button type="reset" class="text">Reset example</button></form>
 <div class="summary" aria-live="polite" id="summary"></div></div>
 <p class="fine">Planning estimate only. Enter mortgage insurance if required and include CDD fees only if they’re separate from taxes. Closing costs, upkeep and future changes in expenses are excluded.</p></section>
-<section id="about"><div class="wrap split"><img src="home3.webp" alt="Illustration of a waterfront home and pool" loading="lazy"><div><p class="kicker">Paul Ricci · REALTOR®</p><h2>At home in Flagler County</h2>
-<p>I’ve called Flagler County home for over 20 years. Running Tony’s Pizza in Flagler Beach has given me a chance to get to know this community one conversation at a time.</p><p>As your new home consultant, I’ll compare the cost of each homesite, the features included in the base price and the incentives you can use. If you’re selling, we’ll work out what you could take home at closing.</p>
-<div class="row"><button class="btn" data-action="contact">Contact Paul</button><button class="btn outline" data-action="sell">Get a home valuation</button></div></div></div></section>
-<section id="videos" class="wrap"><div><p class="kicker">Local videos</p><h2>What if, Flagler Beach?</h2><p>Two familiar sites on Ocean Shore Boulevard, reimagined. These are my own design concepts for the neighborhood, not approved development plans.</p><button class="btn outline" data-action="contact">Share a local idea</button></div><div><video controls playsinline preload="none" poster="market.jpg" aria-label="market concept" src="market.mp4"></video><h3>From bank to market</h3></div><div><video controls playsinline preload="none" poster="lodge.jpg" aria-label="lodge concept" src="lodge.mp4"></video><h3>Saltwater Motor Lodge</h3></div></section></main>
+<section id="about" aria-labelledby="about-title">
+ <div class="wrap split">
+  <img src="ricci-family.webp" width="1362" height="2047" alt="Paul Ricci with his wife Nicole and their four children on the beach" loading="lazy" decoding="async">
+  <div>
+   <p class="kicker">Paul Ricci · REALTOR®</p>
+   <h2 id="about-title">At home in Flagler County</h2>
+   <p>Hi, I’m Paul. I’ve called Flagler County home for more than 20 years. My wife, Nicole, and I are raising our four kids here, and I get to see the places I grew up loving through their eyes.</p>
+   <p>I started working at Tony’s Pizza in Flagler Beach at 16 and bought the shop at 19. One thing I love about doing business here is that I’ll see you again. I want to feel good about the advice I gave you when I do.</p>
+   <p>I’ve bought and sold my own properties, too. When we walk through a home together, I’m thinking like a dad and a business owner. How does the layout work on a busy morning? What will it cost to own? And if life changes, how easy will it be to sell?</p>
+   <div class="row">
+    <button class="btn" data-action="contact">Contact Paul</button>
+    <button class="btn outline" data-action="sell">Get a home valuation</button>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="videos" class="wrap" aria-labelledby="video-title">
+ <div class="section-head">
+  <h2 id="video-title">Local videos</h2>
+  <div class="social-links" role="group" aria-label="Follow Paul Ricci">
+   <a href="https://www.instagram.com/paulriccirealestate/" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram
+   </a>
+   <a href="https://www.facebook.com/paul.ricci.383097" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke="none" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.89V12h2.55V9.8c0-2.52 1.5-3.91 3.79-3.91 1.1 0 2.25.2 2.25.2v2.46h-1.27c-1.25 0-1.65.77-1.65 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12Z"/></svg>Facebook
+   </a>
+   <a href="https://www.youtube.com/@PaulieTalksLife" target="_blank" rel="noopener noreferrer">
+    <svg aria-hidden="true" viewBox="0 0 24 24" stroke="none" fill="currentColor"><path fill-rule="evenodd" d="M12 4.4c2.3 0 7.1 0 8.65.48a2.8 2.8 0 0 1 1.96 1.98C23 8.34 23 10.48 23 12s0 3.66-.39 5.14a2.8 2.8 0 0 1-1.96 1.98c-1.55.48-6.35.48-8.65.48s-7.1 0-8.65-.48a2.8 2.8 0 0 1-1.96-1.98C1 15.66 1 13.52 1 12s0-3.66.39-5.14a2.8 2.8 0 0 1 1.96-1.98C4.9 4.4 9.7 4.4 12 4.4ZM9.8 8.68v6.64L15.55 12Z"/></svg>YouTube
+   </a>
+  </div>
+ </div>
+ <div class="reels" role="group" aria-label="Recent Instagram Reels">
+  <a href="https://www.instagram.com/paulriccirealestate/reel/DhOytk4Kmlm/" target="_blank" rel="noopener noreferrer">
+   <img src="reel-1.webp" width="360" height="640" loading="lazy" alt="From bank to market? A Flagler Beach concept">
+   <span><i data-icon="play"></i>Watch on Instagram</span>
+  </a>
+  <a href="https://www.instagram.com/paulriccirealestate/reel/DhGr27Sy7HT/" target="_blank" rel="noopener noreferrer">
+   <img src="reel-2.webp" width="360" height="640" loading="lazy" alt="Old Florida on the Ormond Scenic Loop">
+   <span><i data-icon="play"></i>Watch on Instagram</span>
+  </a>
+  <a href="https://www.instagram.com/paulriccirealestate/reel/DhA9pziy7q1/" target="_blank" rel="noopener noreferrer">
+   <img src="reel-3.webp" width="360" height="640" loading="lazy" alt="Three reasons to interview multiple REALTORS® before listing your home">
+   <span><i data-icon="play"></i>Watch on Instagram</span>
+  </a>
+ </div>
+</section>
+</main>
 <footer><div class="wrap"><div class="row"><div><h3>Paul Ricci</h3>REALTOR® &nbsp; | &nbsp; Kokomo Realty LLC</div><div><a href="tel:+13865850104">(386) 585-0104</a><br>105 N Central Ave, Unit 105<br>Flagler Beach, FL 32136</div><div><a href="#communities">Neighborhood guides</a><br><a href="#builders">New construction</a><br><a href="#videos">Local videos</a><br><a href="#homes">Request listings</a><br><a href="about.html">About Paul</a><br><button class="text" data-action="privacy">Privacy &amp; site details</button></div></div>
 <div class="fine">© 2026 Paul Ricci · Kokomo Realty LLC &nbsp; | &nbsp; Equal Housing Opportunity<br>Neighborhood and home images are illustrative. Contact Paul to confirm availability and property details.</div></div></footer>
 <dialog id="dialog" aria-labelledby="title"><button id="close" class="round" aria-label="Close"><i data-icon="close"></i></button><div id="body"></div></dialog>

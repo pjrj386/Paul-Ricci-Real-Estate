@@ -179,13 +179,15 @@
   window.addEventListener('hashchange',route);
   route();
 
-  const builds=window.newBuilds;
+  // Start with one option per area, then keep the directory's local ordering.
+  const builds=[...window.newBuilds].sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));
   const area=$('build-area'), company=$('build-company'), keyword=$('build-search');
-  const pageSize=5;
+  const inArea=b=>!area.value || b.area===area.value || b.alsoIn?.includes(area.value);
+  const pageSize=6;
   let limit=pageSize;
   function companies() {
     const old=company.value;
-    const options=uniqueSorted(builds.filter(b=>!area.value||b.area===area.value).map(b=>b.builder));
+    const options=uniqueSorted(builds.filter(inArea).map(b=>b.builder));
     company.replaceChildren(new Option('All builders',''));
     options.forEach(name=>company.add(new Option(name,name)));
     if (options.includes(old)) company.value=old;
@@ -198,13 +200,14 @@
   $('compare-builders').onclick=()=>requestListings(question(),true);
   function renderBuilds() {
     const filtered=builds.filter(b =>
-      (!area.value || b.area===area.value) && (!company.value || b.builder===company.value)
-      && matches(keyword.value,[b.builder,b.community,b.location,b.type,cityById(b.area).name].join(' ')));
+      inArea(b) && (!company.value || b.builder===company.value)
+      && matches(keyword.value,[b.builder,b.community,b.location,b.type,b.status,cityById(b.area).name].join(' ')));
     const results=$('build-results');
     results.replaceChildren();
     const total=filtered.length;
-    const communities=new Set(filtered.map(b=>b.community)).size;
-    $('build-count').textContent=total+' builder '+(total===1?'option':'options')+' · '+communities+' '+(communities===1?'community':'communities');
+    const count=new Set(filtered.map(b=>b.builder)).size;
+    const shown=limit<total ? 'Showing '+limit+' of ' : '';
+    $('build-count').textContent=shown+total+' '+(total===1?'option':'options')+' · '+count+' '+(count===1?'builder':'builders');
     $('build-reset').hidden=!(area.value||company.value||keyword.value);
     for (const b of filtered.slice(0,limit)) {
       const row=element('article','', 'build-row');
@@ -212,6 +215,7 @@
       place.append(element('h3',b.community), element('small',b.location));
       const builder=element('div','');
       builder.append(element('strong',b.builder), element('small',b.type));
+      if (b.status) builder.append(element('small',b.status,'build-status'));
       const actions=element('div','', 'build-actions');
       const ask=element('button','Ask Paul for homes','btn outline');
       ask.setAttribute('aria-label','Ask Paul for homes at '+b.community+' by '+b.builder);
@@ -229,7 +233,9 @@
       empty.append(ask);
       results.append(empty);
     }
-    $('more-builds').hidden=total<=pageSize;
+    $('next-builds').hidden=limit>=total;
+    if (limit<total) $('next-builds').textContent='Show '+Math.min(pageSize,total-limit)+' more';
+    $('more-builds').hidden=total<=pageSize || (limit<total && total-limit<=pageSize);
     $('more-builds').textContent=limit<total ? 'Show all '+total+' options' : 'Show fewer options';
   }
   function filterBuilds(){limit=pageSize; renderBuilds()}
@@ -244,13 +250,21 @@
   company.onchange=keyword.oninput=filterBuilds;
   $('build-reset').onclick=()=>{setArea('');area.focus({preventScroll:true})};
   $('city-builds').onclick=()=>setArea(current.id);
-  $('more-builds').onclick=()=>{
-    const expand=limit===pageSize;
-    limit=expand?builds.length:pageSize;
+  function showBuilds(newLimit) {
+    const firstNew=limit;
+    limit=newLimit;
     renderBuilds();
-    if (expand) $('build-results').children[pageSize].querySelector('button').focus();
-    else $('build-count').scrollIntoView({block:'start'});
-  };
+    const row=$('build-results').children[firstNew];
+    if (row) {
+      row.querySelector('button').focus({preventScroll:true});
+      row.scrollIntoView({block:'start'});
+    } else {
+      area.focus({preventScroll:true});
+      area.closest('.build-filters').scrollIntoView({block:'start'});
+    }
+  }
+  $('next-builds').onclick=()=>showBuilds(limit+pageSize);
+  $('more-builds').onclick=()=>showBuilds($('next-builds').hidden ? pageSize : builds.length);
   companies();
   renderBuilds();
 })();

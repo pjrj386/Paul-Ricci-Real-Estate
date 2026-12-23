@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const config={phone:'+13865850104',email:'pauliesellsflorida@gmail.com'};
 const shapes={
+ play:'M7 4.5v15L19 12Z',
  arrow:'M3 12h17m-7-7 7 7-7 7',back:'M21 12H4m7 7-7-7 7-7',
  map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17',
  menu:'M2 5h20M2 12h20M2 19h20',close:'m5 5 14 14M5 19 19 5',
@@ -53,7 +54,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
 
  if(d.action==='contact'||d.action==='sell')contact(d.action);
- if(d.action==='privacy')modal('Kokomo Realty LLC','Privacy & site details','<p>Listing requests and inquiries go directly to Paul Ricci when you send the draft in your text or email app. This site does not save your contact details, preferences or mortgage estimates.</p><p>The microphone starts only when selected. Your browser may process speech through its own online service. You can also type your preferences.</p><p>Neighborhood and home images and concept videos are illustrations. Area guides cover nearby communities as well as city limits. Builder links open independent sites with their own privacy policies.</p>');
+ if(d.action==='privacy')modal('Kokomo Realty LLC','Privacy & site details','<p>Listing requests and inquiries go directly to Paul Ricci when you send the draft in your text or email app. This site does not save your contact details, preferences or mortgage estimates.</p><p>The microphone starts only when selected. Your browser may process speech through its own online service. You can also type your preferences.</p><p>Neighborhood and home images are illustrative. Video links open on Instagram. Area guides cover nearby communities as well as city limits. Builders and social platforms have their own privacy policies.</p>');
 });
 
 function payment(principal,annualRate,years){
