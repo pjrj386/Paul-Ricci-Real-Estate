@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const config={phone:'+13865850104',email:'pauliesellsflorida@gmail.com'};
 const shapes={
  play:'M7 4.5v15L19 12Z',
+ pause:'M7 5h3v14H7ZM14 5h3v14h-3Z',down:'m4 9 8 8 8-8',
  arrow:'M3 12h17m-7-7 7 7-7 7',back:'M21 12H4m7 7-7-7 7-7',
  map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17',
  menu:'M2 5h20M2 12h20M2 19h20',close:'m5 5 14 14M5 19 19 5',
@@ -11,6 +12,22 @@ const shapes={
 };
 const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+shapes[name]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
+const motion=$('motion');
+const landing=$('home');
+const lines=landing.querySelector('.landing-lines');
+function updateMotion(paused){
+ landing.classList.toggle('paused',paused);
+ motion.setAttribute('aria-label',paused?'Resume background motion':'Pause background motion');
+ motion.innerHTML=icon(paused?'play':'pause');
+}
+motion.onclick=()=>updateMotion(!landing.classList.contains('paused'));
+motion.hidden=false;
+landing.classList.add('moving');
+setInterval(()=>{
+ if(!document.hidden && !landing.classList.contains('paused') && landing.getBoundingClientRect().bottom>0){
+  lines.classList.toggle('show-area');
+ }
+},7500);
 const usd=(n,digits=0)=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:digits,minimumFractionDigits:digits});
 function show(id){$('dialog').close();$(id).scrollIntoView({block:'start'})}
 function modal(label,title,html){

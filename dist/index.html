@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paul Ricci Real Estate | Northeast Florida Homes &amp; New Construction</title>
 <meta name="description" content="Buy, sell or build on Florida’s northeast coast with Paul Ricci, REALTOR® at Kokomo Realty LLC. Explore six areas, compare builders with a new home consultant and request current listings.">
-<link rel="preload" as="image" href="coast.webp"><link rel="stylesheet" href="site.css"><script defer src="area-data.js"></script>
+<link rel="preload" as="image" href="flagler-beach-pier.webp"><link rel="stylesheet" href="site.css"><script defer src="area-data.js"></script>
 <script defer src="palm-data.js"></script>
 <script defer src="palm-map.js"></script>
 <script defer src="builder-data.js"></script>
@@ -11,26 +11,41 @@
 <script defer src="guides.js"></script></head>
 <body>
 <main>
-<div class="hero" id="home">
+<div class="landing" id="home">
+<!-- Flagler Beach, FL by Dillon S, https://unsplash.com/photos/A32dBZ_zLCw (Unsplash License) -->
+<img class="landing-photo" src="flagler-beach-pier.webp" width="1932" height="1087" fetchpriority="high" alt="">
 <header><div class="wrap top">
 <a href="#home" class="brand" aria-label="Paul Ricci Real Estate at Kokomo Realty LLC, home"><img src="kokomo-realty.png" width="500" height="136" alt="Kokomo Realty LLC"><span>PAUL RICCI<small>REALTOR® · NEW HOME CONSULTANT</small></span></a>
 <nav id="nav"><a href="#homes">Buy</a><button data-action="sell">Sell</button><a href="#communities">Communities</a><a href="#builders">New construction</a><a href="#calculator">Mortgage calculator</a><a href="about.html">About Paul</a><button class="mobile-contact" data-action="contact">Contact Paul</button></nav>
-<div class="actions"><button class="btn glass contact" data-action="contact">Contact Paul</button><button aria-label="Menu" aria-expanded="false" aria-controls="nav" id="menu"><i data-icon="menu"></i></button></div>
+<button aria-label="Menu" aria-expanded="false" aria-controls="nav" id="menu"><i data-icon="menu"></i></button>
 </div></header>
-<div class="wrap intro">
-<p class="kicker">Northeast Florida Real Estate</p>
-<h1>Find your home<br><em>on the coast.</em></h1>
-<div id="homes">
+<div class="landing-copy">
+ <p class="landing-lines"><span>Experience. Knowledge. Passion.</span> <span>Serving Flagler County and beyond.</span></p>
+ <h1>Paul Ricci <span>Real Estate</span></h1>
+ <div class="landing-links">
+  <a href="#homes">Search All Homes</a>
+  <button data-action="contact">Contact Paul</button>
+ </div>
+</div>
+<div class="landing-base">
+ <span class="landing-location"><i data-icon="pin"></i>Flagler Beach, FL</span>
+ <a href="#homes" aria-label="Scroll to home search"><i data-icon="down"></i></a>
+ <button type="button" id="motion" aria-label="Pause background motion" hidden><i data-icon="pause"></i></button>
+</div>
+</div>
+<section id="homes" aria-labelledby="homes-title">
+<div class="wrap">
+<h2 id="homes-title">Start your home search</h2>
+<p class="under" id="request-note">Tell me what you’re looking for and I’ll send you matching MLS listings by text or email.</p>
 <form class="search" id="search" aria-label="Request MLS listings from Paul" aria-describedby="request-note">
 <div class="location"><i data-icon="pin"></i><input id="query" placeholder="City, neighborhood, or ZIP" aria-label="City, neighborhood, or ZIP" list="locations" maxlength="150" autocomplete="off"><button type="button" id="mic" aria-label="Dictate preferences" title="Dictate preferences"><i data-icon="mic"></i></button></div>
 <select id="price" aria-label="Maximum price"><option value="">Price</option><option value="350000">Up to $350k</option><option value="500000">Up to $500k</option><option value="750000">Up to $750k</option><option value="1000000">Up to $1M</option><option value="1500000">Up to $1.5M</option></select>
 <select id="beds" aria-label="Minimum bedrooms"><option value="">Beds</option><option value="1">1+ beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option></select>
 <button class="btn submit" type="submit">Request listings</button></form>
 <datalist id="locations"></datalist>
-<div class="under" id="request-note">Send me your preferences by text or email for current MLS listings.</div>
 <div id="voice" role="status"></div>
 </div>
-</div></div>
+</section>
 <section id="communities" aria-label="Local guides">
  <div class="wrap">
   <div id="overview">
