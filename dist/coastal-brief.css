@@ -1,0 +1,101 @@
+/* The Coastal Brief uses the blog's masthead and the home page pier. */
+.brief-link {
+ display:inline-flex; align-items:center; gap:10px; min-height:44px;
+ color:var(--light); margin-top:10px; font-size:.96rem;
+}
+.brief-link svg { width:20px; height:20px }
+.brief-panel {
+ display:grid; grid-template-columns:46% minmax(0,1fr);
+ background:#faf9f4; color:var(--ink);
+}
+.brief-page .brief-panel { min-height:clamp(645px,calc(100svh - 95px),880px) }
+.brief-shore {
+ background:linear-gradient(0deg,#031e35aa,transparent 30%),
+   url(flagler-beach-pier.webp) 44% 56% / cover;
+ display:flex; align-items:flex-end; padding:clamp(22px,3vw,52px);
+}
+.brief-shore span {
+ display:flex; align-items:center; gap:14px; color:white;
+ text-transform:uppercase; letter-spacing:.16em; font-size:.72rem;
+}
+.brief-shore span::before { content:""; width:38px; height:1px; background:var(--light) }
+.brief-copy { width:min(82%,510px); margin:auto; padding-block:clamp(32px,5vh,70px) }
+#brief-title {
+ text-shadow:none; margin:0; font-size:clamp(3.2rem,5vw,4.75rem);
+ line-height:1; text-wrap:balance;
+}
+#brief-title .kicker { font-family:DM,Arial,sans-serif; margin-bottom:10px; padding:0 }
+#brief-title em { color:var(--gold); letter-spacing:-.045em }
+.brief-byline { font:400 clamp(1.45rem,2vw,1.85rem)/1.2 CG,Georgia,serif; margin:12px 0 0 }
+#brief-description { line-height:1.6; margin:18px 0 24px; max-width:47ch }
+#brief-form { display:grid; gap:16px; position:relative }
+#brief-form label { display:block; font-size:.9rem; margin:0 }
+#brief-form label span { font-size:.8rem; color:#4d636c }
+#brief-form input { background:white; border-color:#83979e; height:46px }
+#brief-form .btn { margin-top:4px; font-weight:700; font-size:1rem; width:100% }
+#brief-form .btn:disabled { background:#3e5c69; cursor:wait }
+.brief-names { display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end }
+.brief-trap { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.brief-fine { font-size:.85rem; text-align:center; margin:12px 0 0; color:#455c66 }
+.brief-status { color:#91331c; font-size:.95rem; margin:15px 0 0 }
+.brief-status:empty { display:none }
+.brief-status:focus { outline:none }
+#brief-form[hidden] + .brief-status {
+ border-block:1px solid #b78c50; padding:24px 0; color:var(--ink); font-size:1.1rem;
+}
+.brief-modal {
+ width:min(850px,94vw); max-width:none; background:#faf9f4;
+ max-height:calc(100dvh - 32px); overscroll-behavior:contain;
+ box-shadow:0 18px 85px #02172566;
+}
+.brief-modal .brief-panel { grid-template-columns:36% minmax(0,1fr) }
+.brief-modal .brief-copy { padding:39px 40px 32px; width:100% }
+.brief-modal .brief-shore { padding:26px }
+.brief-modal #brief-title { font-size:clamp(2.8rem,6vw,3.6rem) }
+.brief-modal .brief-byline { font-size:1.55rem }
+.brief-modal #brief-description { margin:14px 0 21px; font-size:.98rem }
+.brief-close {
+ position:absolute; right:12px; top:12px; z-index:1;
+ background:#fff; width:44px; height:44px; color:var(--ink);
+}
+@media (max-width:900px) {
+ .brief-page .brief-panel { grid-template-columns:39% minmax(0,1fr) }
+ .brief-page .brief-copy { width:86% }
+}
+@media (max-width:760px) {
+ .brief-page .brief-panel,.brief-modal .brief-panel { display:block; min-height:0 }
+ .brief-shore { height:clamp(106px,20svh,180px); background-position:50% 60% }
+ .brief-modal .brief-shore { height:clamp(85px,14svh,125px) }
+ .brief-shore span { display:none }
+ .brief-page .brief-copy,.brief-modal .brief-copy { width:min(89%,480px); padding:26px 0 }
+ .brief-panel #brief-title,.brief-modal #brief-title { font-size:clamp(2.35rem,11vw,3.35rem) }
+ #brief-title .kicker { font-size:.7rem; margin-bottom:7px }
+ .brief-panel .brief-byline { font-size:clamp(1.2rem,5.6vw,1.55rem); margin-top:8px }
+ #brief-description,.brief-modal #brief-description { font-size:.94rem; line-height:1.48; margin:13px 0 18px }
+ #brief-form,.brief-names { gap:12px }
+ #brief-form label { font-size:.85rem }
+ #brief-form label span { font-size:.75rem }
+}
+@media (max-width:380px) {
+ .brief-names label span { display:block }
+}
+@media (max-width:760px) and (max-height:740px) {
+ .brief-shore,.brief-modal .brief-shore { height:78px }
+ .brief-page .brief-copy,.brief-modal .brief-copy { padding-block:18px }
+}
+@media (max-height:640px) {
+ .brief-page .brief-shore { display:none }
+ .brief-page .brief-panel { display:block; min-height:0 }
+ .brief-modal .brief-shore { display:none }
+ .brief-modal .brief-panel { display:block }
+ .brief-modal .brief-copy { max-width:520px }
+ .brief-modal #brief-title { font-size:clamp(2.1rem,10.5vw,3.1rem) }
+ .brief-modal .brief-byline { font-size:clamp(1.1rem,5.4vw,1.45rem) }
+ .brief-modal #brief-description { margin:10px 0 14px; line-height:1.4 }
+ .brief-modal #brief-form { gap:9px }
+ .brief-modal .brief-copy { padding-top:26px }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .brief-modal[open] { animation:brief-enter .24s ease-out }
+ @keyframes brief-enter { from { opacity:0; transform:translateY(10px) } }
+}

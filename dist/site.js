@@ -71,7 +71,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
 
  if(d.action==='contact'||d.action==='sell')contact(d.action);
- if(d.action==='privacy')modal('Kokomo Realty LLC','Privacy & site details','<p>Listing requests and inquiries go directly to Paul Ricci when you send the draft in your text or email app. This site does not save your contact details, preferences or mortgage estimates.</p><p>The microphone starts only when selected. Your browser may process speech through its own online service. You can also type your preferences.</p><p>Neighborhood and home images are illustrative. Video links open on Instagram. Area guides cover nearby communities as well as city limits. Builders and social platforms have their own privacy policies.</p>');
+ if(d.action==='privacy')modal('Kokomo Realty LLC','Privacy & site details','<p>Listing requests and inquiries go directly to Paul Ricci when you send the draft in your text or email app. The inquiry tools do not save your contact details, preferences or mortgage estimates.</p><p>If you sign up for The Coastal Brief, your email and any name you provide go to Paul’s RealtyJuggler Prospects list for this newsletter. You can unsubscribe anytime. Your browser remembers newsletter signups and dismissals so the invitation stays out of your way.</p><p>The microphone starts only when selected. Your browser may process speech through its own online service. You can also type your preferences.</p><p>Neighborhood and home images are illustrative. Video links open on Instagram. Area guides cover nearby communities as well as city limits. Builders and social platforms have their own privacy policies.</p>');
 });
 
 function payment(principal,annualRate,years){

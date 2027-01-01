@@ -1,0 +1,10 @@
+{
+  "name": "paul-ricci-real-estate",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "11.4.1"
+  }
+}
