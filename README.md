@@ -16,7 +16,7 @@ Only commits trigger the hook. A failed push leaves the commit intact locally. C
 
 ## The Coastal Brief
 
-`/coastal-brief` rewrites to the static newsletter page. Use its footer link and the same newsletter stylesheet and script on new pages. The dialog reuses that page’s form. Names and addresses are sent only in a same-origin POST to `/api/coastal-brief`. The browser records timing and suppression flags, without contact details.
+`/coastal-brief` rewrites to the static newsletter page. Include the Newsletter navigation link beside Blog, the footer link and the same newsletter stylesheet and script on new pages. The dialog reuses that page’s form. Names and addresses are sent only in a same-origin POST to `/api/coastal-brief`. The browser records timing and suppression flags, without contact details.
 
 Configure these as server-side Vercel secrets, initially scoped to the preview branch only. Never add values to this repository. Redeploy that preview after changing variables.
 

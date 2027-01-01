@@ -60,11 +60,16 @@ dialog{color:var(--ink);width:min(560px,94vw);border:none;border-radius:10px;max
 .landing button:focus-visible,.landing a:focus-visible{outline:2px solid white;outline-offset:5px}
 .landing nav :focus-visible{outline-color:var(--gold)}
 @media(min-width:1191px){
- .landing nav{font-size:clamp(.72rem,.84vw,.96rem);font-weight:700;letter-spacing:.115em;text-transform:uppercase;gap:clamp(18px,2vw,42px)}
+ .landing nav{font-size:clamp(.72rem,.84vw,.96rem);font-weight:700;letter-spacing:.115em;text-transform:uppercase;gap:clamp(15px,1.65vw,38px)}
  .landing nav button{letter-spacing:inherit;text-transform:inherit}
  .landing nav a,.landing nav button{padding-block:10px;text-underline-offset:7px;text-shadow:0 1px 6px #06172755}
 }
+@media(min-width:1191px) and (max-width:1330px){
+ .top nav{gap:14px}
+ .landing nav{letter-spacing:clamp(.068em,calc(.115em + .5vw - 6.55px),.115em)}
+}
 @media(max-width:1190px){
+ .aboutpage nav{max-height:calc(100dvh - 90px);overflow:auto}
  .landing nav{top:calc(100% - 6px);right:var(--edge);max-height:calc(100dvh - var(--bar) - 10px);overflow:auto}
  .landing .mobile-contact{display:block}
 }

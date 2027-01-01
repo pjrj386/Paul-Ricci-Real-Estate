@@ -12,6 +12,9 @@ assert.equal(route.destination, '/coastal-brief.html');
 for (const file of files) {
   const contents = fs.readFileSync('dist/' + file, 'utf8');
   if (file.endsWith('.html')) {
+    const nav = contents.match(/<nav id="nav">([\s\S]*?)<\/nav>/)?.[1];
+    assert.match(nav, />Blog<\/a><a href="\/coastal-brief"(?: aria-current="page")?>Newsletter<\/a>/, file);
+    assert.equal(nav.includes('href="/coastal-brief" aria-current="page"'), file === 'coastal-brief.html', file);
     assert.match(contents, /<footer>[\s\S]*<a class="brief-link" href="\/coastal-brief">.*Sign up for The Coastal Brief<\/a>[\s\S]*<\/footer>/, file);
     assert(contents.includes('src="coastal-brief.js"') && contents.includes('href="coastal-brief.css"'), file);
   }
